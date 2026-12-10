@@ -24,8 +24,51 @@ int main() {
     loadOrders(orders);
 
     cout << orders.size() << " repair orders loaded." << endl;
-    
-    displayOrders(orders);
+
+    int choice = 0;
+
+    do {
+        cout << "\n===== Auto Repair Shop Manager =====\n";
+        cout << "1. Display all repair orders\n";
+        cout << "2. Search repair order by ID\n";
+        cout << "3. Add regular repair to queue\n";
+        cout << "4. Display regular repair queue\n";
+        cout << "5. Process next regular repair\n";
+        cout << "6. Add urgent repair to priority queue\n";
+        cout << "7. Display urgent repair queue\n";
+        cout << "8. Process highest priority repair\n";
+        cout << "9. Exit\n";
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input." << endl;
+            return 1;
+        }
+
+        switch (choice) {
+            case 1:
+                displayOrders(orders);
+                break;
+
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                cout << "coming soon" << endl;
+                break;
+
+            case 9:
+                cout << "Thank you for using the program." << endl;
+                break;
+
+            default:
+                cout << "Invalid choice." << endl;
+        }
+
+    } while (choice != 9);
 
     return 0;
 }
