@@ -3,11 +3,20 @@
 #include <iostream>
 #include <iomanip>
 #include <vector>
+#include <string>
 #include "RepairOrder.h"
 using namespace std;
 
+const int ID_WIDTH = 8;
+const int VEHICLE_WIDTH = 20;
+const int SERVICE_WIDTH = 25;
+const int COST_WIDTH = 12;
+const int PRIORITY_WIDTH = 12;
+const int STATUS_WIDTH = 12;
+
 // Function prototypes
 void loadOrders(vector<RepairOrder>&);
+void displayOrders(const vector<RepairOrder>&);
 
 int main() {
     vector<RepairOrder> orders;
@@ -15,6 +24,8 @@ int main() {
     loadOrders(orders);
 
     cout << orders.size() << " repair orders loaded." << endl;
+    
+    displayOrders(orders);
 
     return 0;
 }
@@ -43,4 +54,38 @@ void loadOrders(vector<RepairOrder>& orders) {
     orders.push_back(RepairOrder(1018, "Mazda MX5", "Wheel Alignment", 130, 2));
     orders.push_back(RepairOrder(1019, "Mercedes E350", "Fuel Pump", 950, 4));
     orders.push_back(RepairOrder(1020, "Porsche Cayenne", "Steering Failure", 3200, 5));
+}
+
+// displayOrders() displays all repair orders stored in the vector
+// arguments: constant reference to a vector of repair orders
+// returns: nothing
+void displayOrders(const vector<RepairOrder>& orders) {
+    cout << "\nAll Repair Orders\n\n";
+
+    cout << left
+         << setw(ID_WIDTH) << "ID"
+         << setw(VEHICLE_WIDTH) << "Vehicle"
+         << setw(SERVICE_WIDTH) << "Service"
+         << setw(COST_WIDTH) << "Cost ($)"
+         << setw(PRIORITY_WIDTH) << "Priority"
+         << setw(STATUS_WIDTH) << "Status" << endl;
+
+    cout << string(ID_WIDTH + VEHICLE_WIDTH + SERVICE_WIDTH +
+                   COST_WIDTH + PRIORITY_WIDTH + STATUS_WIDTH, '-')
+         << endl;
+
+    for (const RepairOrder& order : orders) {
+        cout << left
+             << setw(ID_WIDTH) << order.getId()
+             << setw(VEHICLE_WIDTH) << order.getVehicle()
+             << setw(SERVICE_WIDTH) << order.getService()
+             << setw(COST_WIDTH) << fixed << setprecision(2)
+             << order.getCost()
+             << setw(PRIORITY_WIDTH) << order.getPriority()
+             << setw(STATUS_WIDTH)
+             << (order.getCompleted() ? "Completed" : "Pending")
+             << endl;
+    }
+
+    cout << "\nTotal repair orders: " << orders.size() << endl;
 }
